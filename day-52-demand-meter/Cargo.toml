@@ -1,0 +1,8 @@
+[package]
+name = "day-52-demand-meter"
+version = "0.1.0"
+edition = "2021"
+description = "Fixed-point industrial demand meter: 15-minute peak demand, time-of-use energy, load factor"
+license = "MIT"
+
+[dependencies]
