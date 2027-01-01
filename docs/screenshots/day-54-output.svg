@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="576" viewBox="0 0 980 576"><rect width="980" height="576" rx="10" fill="#0b1020"/><circle cx="22" cy="20" r="6" fill="#ff5f57"/><circle cx="44" cy="20" r="6" fill="#febc2e"/><circle cx="66" cy="20" r="6" fill="#28c840"/><text x="88" y="25" fill="#8b9bb4" font-family="monospace" font-size="13">Day 54 - Rust.Systems.Engineering.Days.51.To.55 - actual test output</text><text x="18" y="58" fill="#d6deeb" font-family="monospace" font-size="13">$ cargo fmt &amp;&amp; cargo clippy --all-targets -- -D warnings</text>
+<text x="18" y="77" fill="#d6deeb" font-family="monospace" font-size="13">    Checking modbus-rtu-codec v1.0.0 (/home/hatch/workspace/goals/daily-github-streak/hidden_files/day54/src-r</text>
+<text x="18" y="96" fill="#d6deeb" font-family="monospace" font-size="13">  ust/day-54-modbus-rtu-codec)</text>
+<text x="18" y="115" fill="#d6deeb" font-family="monospace" font-size="13">    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.60s</text>
+<text x="18" y="134" fill="#d6deeb" font-family="monospace" font-size="13">clippy exit: 0</text>
+<text x="18" y="153" fill="#d6deeb" font-family="monospace" font-size="13">$ cargo test</text>
+<text x="18" y="172" fill="#d6deeb" font-family="monospace" font-size="13">   Compiling modbus-rtu-codec v1.0.0 (/home/hatch/workspace/goals/daily-github-streak/hidden_files/day54/src-r</text>
+<text x="18" y="191" fill="#d6deeb" font-family="monospace" font-size="13">  ust/day-54-modbus-rtu-codec)</text>
+<text x="18" y="210" fill="#d6deeb" font-family="monospace" font-size="13">    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.92s</text>
+<text x="18" y="229" fill="#d6deeb" font-family="monospace" font-size="13">     Running unittests src/lib.rs (target/debug/build/modbus-rtu-codec/a6975ea644386f53/out/modbus_rtu_codec-a</text>
+<text x="18" y="248" fill="#d6deeb" font-family="monospace" font-size="13">  6975ea644386f53)</text>
+<text x="18" y="267" fill="#d6deeb" font-family="monospace" font-size="13">running 0 tests</text>
+<text x="18" y="286" fill="#d6deeb" font-family="monospace" font-size="13">test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</text>
+<text x="18" y="305" fill="#d6deeb" font-family="monospace" font-size="13">     Running unittests src/main.rs (target/debug/build/modbus-rtu-codec/664954cb3ead9d12/out/modbus_rtu_codec-</text>
+<text x="18" y="324" fill="#d6deeb" font-family="monospace" font-size="13">  664954cb3ead9d12)</text>
+<text x="18" y="343" fill="#d6deeb" font-family="monospace" font-size="13">running 0 tests</text>
+<text x="18" y="362" fill="#d6deeb" font-family="monospace" font-size="13">test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s</text>
+<text x="18" y="381" fill="#d6deeb" font-family="monospace" font-size="13">     Running tests/codec.rs (target/debug/build/modbus-rtu-codec/159cc0027c916506/out/codec-159cc0027c916506)</text>
+<text x="18" y="400" fill="#d6deeb" font-family="monospace" font-size="13">running 21 tests</text>
+<text x="18" y="419" fill="#d6deeb" font-family="monospace" font-size="13">test address_range_overflow_rejected ... ok</text>
+<text x="18" y="438" fill="#d6deeb" font-family="monospace" font-size="13">test bad_crc_is_distinct_error ... ok</text>
+<text x="18" y="457" fill="#d6deeb" font-family="monospace" font-size="13">test broadcast_response_rejected ... ok</text>
+<text x="18" y="476" fill="#d6deeb" font-family="monospace" font-size="13">test broadcast_write_allowed_broadcast_read_rejected ... ok</text>
+<text x="18" y="495" fill="#d6deeb" font-family="monospace" font-size="13">test byte_count_mismatch_rejected ... ok</text>
+<text x="18" y="514" fill="#d6deeb" font-family="monospace" font-size="13">test crc_check_value_matches_spec ... ok</text>
+<text x="18" y="533" fill="#d6deeb" font-family="monospace" font-size="13">test error_display_is_actionable ... ok</text>
+<text x="18" y="552" fill="#d6deeb" font-family="monospace" font-size="13">test frame_too_long_rejected_before_crc ... ok</text>
+<text x="18" y="571" fill="#d6deeb" font-family="monospace" font-size="13">test known_exception_vector ... ok</text></svg>

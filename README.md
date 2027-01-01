@@ -40,6 +40,25 @@ cargo run
 
 ![Day 52 actual test output](docs/screenshots/day-52-output.svg)
 
+## Day 54: Modbus RTU Frame Codec (Rust)
+
+[`day-54-modbus-rtu-codec/`](day-54-modbus-rtu-codec/) - A strict, dependency-free codec for the serial protocol factory equipment actually speaks: PLCs, energy meters, drives and sensor blocks on RS-485. It encodes and decodes function codes 0x03, 0x04, 0x06 and 0x10 plus exception responses, so a gateway or safety monitor can poll equipment without trusting a single unvalidated byte from a noisy line.
+
+Research basis: Modbus RTU frames carry a 1-byte unit address (1 to 247, with 0 as broadcast for writes only, 248 to 255 reserved), a function code, big-endian data and a CRC-16/Modbus checksum sent low byte first, inside a hard 256-byte frame ceiling with no start or end markers. Register limits fall out of that ceiling: reads cap at 125 registers and write-multiple at 123, because the PDU may not exceed 253 bytes. A server that cannot honour a request replies with the function code plus 0x80 and a single exception code, while a bad CRC gets silence, which is why a timeout usually means wiring or baud rate, not a wrong register. Sources: https://serialdock.net/tools/modbus-rtu-decoder/ and https://parser-json.com/guides/en/modbus.html
+
+Design: Requests and responses decode through separate entry points because 0x10 has different layouts per direction, so the codec never guesses. Every frame passes size, truncation and CRC checks before any field is trusted, and each failure is a distinct typed error, so callers can retry line noise (bad CRC, truncation) differently from programming errors (reserved address, illegal count, byte-count disagreement). Broadcast is accepted only on write requests and rejected in responses and reads, byte-count fields must match the payload exactly, and start plus quantity may not overflow the 16-bit register space. Register pairs convert to and from u32 and f32 in big-endian word order, the layout meters document for voltage, current and power values.
+
+Tests: 21/21 passing, covering the published CRC check value (0x4B37 for "123456789"), known wire vectors for read, write-single and exception frames, round trips in both directions, broadcast rules, address and count limits at their exact boundaries, range overflow, bad CRC versus truncation as distinct errors, byte-count mismatch, unsupported functions, all nine exception codes, and the value helpers. `cargo clippy --all-targets -- -D warnings` is clean with pedantic lints enabled, and `cargo fmt` is applied.
+
+```bash
+cd day-54-modbus-rtu-codec
+cargo test
+cargo clippy --all-targets -- -D warnings
+cargo run
+```
+
+![Day 54 actual test output](docs/screenshots/day-54-output.svg)
+
 ## Contributors
 
 - **Mashhood Ali** ([@MASHHOOD2019](https://github.com/MASHHOOD2019)) - author and maintainer.

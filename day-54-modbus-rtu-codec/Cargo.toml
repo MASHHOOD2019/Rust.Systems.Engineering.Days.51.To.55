@@ -1,0 +1,12 @@
+[package]
+name = "modbus-rtu-codec"
+version = "1.0.0"
+edition = "2021"
+description = "Strict Modbus RTU frame codec for PLC and meter polling over serial links"
+license = "MIT"
+
+[dependencies]
+
+[lints.clippy]
+all = "warn"
+pedantic = "warn"
